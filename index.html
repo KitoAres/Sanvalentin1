@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="midnight-rose">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia — 14 de Febrero</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Fondo animado romántico (pétalos + bokeh + estrellas + confeti) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Selector rápido de tema (solo visible si demoMode: true en js/config.js) -->
+  <div class="theme-switcher hidden" id="theme-switcher" title="Vista previa de estilos">
+    <button type="button" class="theme-dot" data-set-theme="midnight-rose" aria-label="Tema Terciopelo Nocturno"></button>
+    <button type="button" class="theme-dot" data-set-theme="ivory-blush" aria-label="Tema Marfil Rubor"></button>
+    <button type="button" class="theme-dot" data-set-theme="starlight-indigo" aria-label="Tema Noche Estrellada"></button>
+  </div>
+
+  <!-- ================= SOBRE DE APERTURA CON SELLO DE LACRE ================= -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Sorpresa de San Valentín">
+    <div class="intro-content">
+      <div class="intro-eyebrow">Una carta especial te espera</div>
+      <div class="intro-to" id="intro-to">Para ti</div>
+
+      <button type="button" class="envelope-stage" id="envelope-btn" aria-label="Abrir sobre">
+        <div class="envelope-glow"></div>
+        <div class="envelope-box">
+          <div class="envelope-letter">
+            <span id="intro-letter-names">Tú & Yo</span>
+            <small>14 de Febrero</small>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" id="intro-seal-text">♥</div>
+        </div>
+      </button>
+
+      <div class="intro-hint">Toca el sello de lacre para abrir tu sorpresa ✨</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main>
+    <!-- Hero Cinematográfico -->
+    <header class="hero">
+      <div class="hero-badge" id="hero-edition">EDICIÓN ESPECIAL • 14 DE FEBRERO</div>
+      <h1 class="hero-title">
+        <span id="hero-de">Mateo</span><span class="amp">&amp;</span><span id="hero-para">Sofía</span>
+      </h1>
+      <div class="ornament" aria-hidden="true">♥</div>
+      <p class="hero-sub" id="hero-sub">Cada instante a tu lado se volvió mi lugar favorito del mundo.</p>
+
+      <div class="hero-arch-wrap">
+        <div class="hero-arch-halo"></div>
+        <div class="hero-arch">
+          <img id="hero-photo" alt="Retrato de pareja" />
+        </div>
+      </div>
+
+      <a href="#sec-contador" class="scroll-cue">
+        <span>Descubre nuestra historia</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
+    </header>
+
+    <!-- Contador en Tiempo Real -->
+    <section class="section" id="sec-contador">
+      <div class="counter-card reveal">
+        <div class="eyebrow">Nuestro Tiempo Juntos</div>
+        <h2 class="section-title">Cada segundo contigo <em>vale oro</em></h2>
+        <div class="counter-grid">
+          <div class="counter-box">
+            <div class="counter-num" id="cnt-years">0</div>
+            <div class="counter-label">Años</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="cnt-days">0</div>
+            <div class="counter-label">Días</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="cnt-hours">00:00</div>
+            <div class="counter-label">Horas : Min</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="cnt-secs">00</div>
+            <div class="counter-label">Segundos</div>
+          </div>
+        </div>
+        <div class="counter-stats">
+          <span><strong id="stat-total-days">0</strong> amaneceres eligiéndonos</span>
+          <span>≈ <strong id="stat-beats">0</strong> latidos compartidos</span>
+          <span>Próximo aniversario en <strong id="stat-next-anniv">0 días</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta Principal -->
+    <section class="section" id="sec-carta">
+      <div class="section-head reveal">
+        <div class="eyebrow">Desde El Corazón</div>
+        <h2 class="section-title">Una carta <em>solo para ti</em></h2>
+      </div>
+
+      <article class="letter-sheet reveal">
+        <div class="letter-top">
+          <h3 class="letter-greeting" id="letter-greeting">Mi amor</h3>
+          <span class="letter-date" id="letter-date">14 de Febrero</span>
+        </div>
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-footer">
+          <div>
+            <div class="letter-signature" id="letter-signature">Siempre tuyo</div>
+            <div class="letter-ps" id="letter-ps"></div>
+          </div>
+          <div class="letter-actions">
+            <button type="button" class="btn-ghost" id="letter-skip-btn">Leer completa</button>
+            <button type="button" class="btn-outline" id="letter-replay-btn">Releer</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Línea de Tiempo y Galería Polaroid -->
+    <section class="section" id="sec-historia">
+      <div class="section-head reveal">
+        <div class="eyebrow">Nuestros Capítulos</div>
+        <h2 class="section-title">Momentos que <em>guardo por siempre</em></h2>
+        <p class="section-sub">Toca cualquier fotografía para verla en pantalla completa.</p>
+      </div>
+
+      <div class="timeline" id="timeline-list"></div>
+
+      <h3 class="gallery-subhead reveal">Más instantes favoritos</h3>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- Baraja de Razones -->
+    <section class="section" id="sec-razones">
+      <div class="section-head reveal">
+        <div class="eyebrow">Pequeñas Grandes Verdades</div>
+        <h2 class="section-title">Razones por las que <em>te amo</em></h2>
+        <p class="section-sub">Toca la tarjeta o usa las flechas para ir descubriéndolas una por una.</p>
+      </div>
+
+      <div class="deck-wrapper reveal">
+        <div class="deck-stage">
+          <div class="deck-back-1"></div>
+          <div class="deck-back-2"></div>
+          <div class="reason-card" id="reason-card" role="button" tabindex="0" aria-label="Siguiente razón">
+            <span class="reason-num" id="reason-num">RAZÓN 01</span>
+            <h3 class="reason-title" id="reason-title"></h3>
+            <p class="reason-text" id="reason-text"></p>
+          </div>
+        </div>
+        <div class="deck-controls">
+          <button type="button" class="btn-outline" id="deck-prev" aria-label="Anterior">← Anterior</button>
+          <span class="deck-count" id="deck-count">1 / 8</span>
+          <button type="button" class="btn-outline" id="deck-next" aria-label="Siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobres de Emergencia -->
+    <section class="section" id="sec-sobres">
+      <div class="section-head reveal">
+        <div class="eyebrow">Para Cada Emoción</div>
+        <h2 class="section-title">Sobres de <em>emergencia</em></h2>
+        <p class="section-sub">Guarda este enlace y ábrelos justo cuando tu corazón los necesite.</p>
+      </div>
+      <div class="envelopes-grid" id="envelopes-grid"></div>
+    </section>
+
+    <!-- Rincón Interactivo: Juego + Trivia + Raspadita -->
+    <section class="section" id="sec-juegos">
+      <div class="section-head reveal">
+        <div class="eyebrow">Sorpresas Interactivas</div>
+        <h2 class="section-title">Juega y desbloquea <em>tus premios</em></h2>
+      </div>
+
+      <div class="games-shell reveal">
+        <div class="game-tabs" role="tablist">
+          <button type="button" class="game-tab-btn active" data-tab="tab-catch">💘 Atrapa Corazones</button>
+          <button type="button" class="game-tab-btn" data-tab="tab-trivia">✨ Trivia de Nosotros</button>
+          <button type="button" class="game-tab-btn" data-tab="tab-scratch">🎟️ Raspadita Secreta</button>
+        </div>
+
+        <!-- Tab 1: Juego Canvas -->
+        <div class="game-panel active" id="tab-catch">
+          <div class="catch-hud">
+            <span>Puntos: <strong id="catch-score">0 / 10</strong></span>
+            <span>Tiempo: <strong id="catch-time">30s</strong></span>
+          </div>
+          <div class="catch-wrap">
+            <canvas id="hearts-canvas" width="480" height="320"></canvas>
+            <div class="catch-overlay" id="catch-overlay">
+              <h4 id="catch-overlay-title">¡Atrapa los corazones!</h4>
+              <p id="catch-overlay-sub">Mueve la barra con tu dedo o el ratón. Los dorados valen doble y evita los 💔.</p>
+              <button type="button" class="btn-primary" id="catch-start-btn">Empezar a jugar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Trivia -->
+        <div class="game-panel" id="tab-trivia">
+          <div class="trivia-wrap" id="trivia-container"></div>
+        </div>
+
+        <!-- Tab 3: Raspadita -->
+        <div class="game-panel" id="tab-scratch">
+          <div class="scratch-wrap">
+            <div class="scratch-card-box">
+              <div class="scratch-prize">
+                <h4 id="scratch-title">Sorpresa Especial</h4>
+                <p id="scratch-desc"></p>
+                <span class="scratch-code" id="scratch-code"></span>
+              </div>
+              <canvas id="scratch-canvas"></canvas>
+            </div>
+            <button type="button" class="btn-outline" id="scratch-reset-btn">Volver a cubrir la raspadita</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuponera Digital -->
+    <section class="section" id="sec-cupones">
+      <div class="section-head reveal">
+        <div class="eyebrow">Canjeables Sin Fecha</div>
+        <h2 class="section-title">Tu cuponera <em>de amor</em></h2>
+        <p class="section-sub">Se guardan como canjeados en tu celular y puedes reclamarlos directo por WhatsApp.</p>
+      </div>
+      <div class="coupons-grid" id="coupons-grid"></div>
+    </section>
+
+    <!-- Pregunta Final -->
+    <section class="section" id="sec-pregunta">
+      <div class="finale-card reveal" id="finale-card">
+        <div class="finale-ask">
+          <div class="eyebrow" id="finale-eyebrow">UNA ÚLTIMA PREGUNTA</div>
+          <h2 class="finale-question" id="finale-question">¿Quieres ser mi San Valentín?</h2>
+          <p class="finale-sub" id="finale-sub"></p>
+          <div class="choice-arena">
+            <button type="button" class="btn-primary" id="btn-yes">¡Sí, acepto! 💖</button>
+            <button type="button" class="btn-outline" id="btn-no">No</button>
+          </div>
+        </div>
+
+        <div class="finale-success">
+          <div class="success-heart">💖</div>
+          <h2 class="finale-question" id="success-title">¡Sabía que dirías que sí!</h2>
+          <p class="finale-sub" id="success-msg"></p>
+          <div class="reply-box" id="reply-box">
+            <textarea id="reply-textarea" placeholder="Escribe tu mensajito secreto aquí..."></textarea>
+            <button type="button" class="btn-primary" id="send-reply-btn">Enviar respuesta por WhatsApp 💌</button>
+            <div id="reply-status" style="font-size:0.84rem;color:var(--gold);min-height:20px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-phrase" id="footer-phrase">Hecho con todo mi corazón para ti.</div>
+    <div id="footer-names"></div>
+    <div class="footer-links">
+      <button type="button" class="btn-outline" id="open-qr-btn">Generar Tarjeta QR Imprimible</button>
+    </div>
+  </footer>
+
+  <!-- Reproductor Vinilo Flotante -->
+  <div class="music-widget" id="music-widget">
+    <div class="music-disc">
+      <div class="music-disc-art" id="music-disc-art"></div>
+    </div>
+    <div class="music-meta">
+      <div class="music-title" id="music-title">Nuestra canción</div>
+      <div class="music-artist" id="music-artist">Cargando...</div>
+    </div>
+    <div class="music-controls">
+      <button type="button" class="icon-btn" id="music-play-btn" aria-label="Reproducir música">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="music-next-btn" aria-label="Siguiente canción" title="Siguiente canción">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
+      <a class="icon-btn" id="music-yt-link" target="_blank" rel="noopener" aria-label="Abrir en YouTube" title="Abrir en YouTube">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="yt-hidden-holder"><div id="yt-hidden-player"></div></div>
+
+  <!-- Modal Sobre de Emergencia -->
+  <div class="modal-backdrop" id="env-modal" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="env-modal-close" aria-label="Cerrar">&times;</button>
+      <img class="env-modal-photo hidden" id="env-modal-photo" alt="Recuerdo del sobre" />
+      <div class="eyebrow" id="env-modal-label">Sobre especial</div>
+      <h3 class="section-title" style="font-size:1.75rem;margin-bottom:0.8rem;" id="env-modal-title"></h3>
+      <p style="color:var(--text-soft);" id="env-modal-msg"></p>
+      <div class="env-modal-quote" id="env-modal-quote"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox de Fotos -->
+  <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button type="button" class="modal-close" id="lb-close" aria-label="Cerrar">&times;</button>
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">‹</button>
+      <img id="lightbox-img" alt="Foto ampliada" />
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Siguiente">›</button>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Estudio de Tarjeta QR Imprimible -->
+  <div class="modal-backdrop" id="qr-modal" aria-hidden="true">
+    <div class="modal-card qr-studio-card">
+      <button type="button" class="modal-close qr-hide-print" id="qr-close-btn" aria-label="Cerrar">&times;</button>
+      <div class="qr-hide-print">
+        <div class="eyebrow">Edición Física Premium</div>
+        <h3 class="section-title" style="font-size:1.65rem;">Tarjeta QR <em>lista para imprimir</em></h3>
+        <p style="font-size:0.88rem;color:var(--text-soft);">Pega el enlace real de GitHub Pages o Vercel del cliente. El QR se genera 100% offline y en alta resolución.</p>
+        <div class="qr-input-row">
+          <input type="url" id="qr-url-input" placeholder="https://tu-usuario.github.io/cliente/" />
+          <button type="button" class="btn-outline" id="qr-gen-btn">Actualizar QR</button>
+        </div>
+        <div id="qr-status-msg" style="font-size:0.8rem;min-height:18px;"></div>
+      </div>
+
+      <div class="qr-preview-wrap">
+        <canvas id="qr-card-canvas"></canvas>
+      </div>
+
+      <div class="qr-actions qr-hide-print">
+        <button type="button" class="btn-primary" id="qr-download-btn">Descargar Tarjeta PNG</button>
+        <button type="button" class="btn-outline" id="qr-print-btn">Imprimir Ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (orden importante; funciona incluso con doble clic local file://) -->
+  <script src="js/config.js"></script>
+  <script src="js/qr-lib.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/qr-card.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Coloca aqui las fotos reales de tus clientes (ej: foto1.jpg, foto2.jpg).
+Luego en js/config.js reemplaza los links de Pexels por 'assets/img/foto1.jpg'.
+Recomendado: comprimir fotos a ~1200px ancho (<400 KB) para carga instantanea en celulares.
