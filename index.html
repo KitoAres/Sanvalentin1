@@ -14,6 +14,24 @@
   <!-- Fondo animado romántico (pétalos + bokeh + estrellas + confeti) -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
+  <!-- Barra de progreso de lectura -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Navegación flotante por capítulos -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Capítulos de nuestra historia">
+    <a href="#sec-inicio" class="chapter-dot active" data-section="sec-inicio" data-label="Inicio" aria-label="Inicio"></a>
+    <a href="#sec-contador" class="chapter-dot" data-section="sec-contador" data-label="Tiempo" aria-label="Tiempo juntos"></a>
+    <a href="#sec-carta" class="chapter-dot" data-section="sec-carta" data-label="Carta" aria-label="Carta"></a>
+    <a href="#sec-historia" class="chapter-dot" data-section="sec-historia" data-label="Historia" aria-label="Historia"></a>
+    <a href="#sec-razones" class="chapter-dot" data-section="sec-razones" data-label="Razones" aria-label="Razones"></a>
+    <a href="#sec-sobres" class="chapter-dot" data-section="sec-sobres" data-label="Sobres" aria-label="Sobres de emergencia"></a>
+    <a href="#sec-juegos" class="chapter-dot" data-section="sec-juegos" data-label="Juegos" aria-label="Juegos"></a>
+    <a href="#sec-cupones" class="chapter-dot" data-section="sec-cupones" data-label="Cupones" aria-label="Cupones"></a>
+    <a href="#sec-pregunta" class="chapter-dot" data-section="sec-pregunta" data-label="Pregunta" aria-label="Pregunta final"></a>
+  </nav>
+
   <!-- Selector rápido de tema (solo visible si demoMode: true en js/config.js) -->
   <div class="theme-switcher hidden" id="theme-switcher" title="Vista previa de estilos">
     <button type="button" class="theme-dot" data-set-theme="midnight-rose" aria-label="Tema Terciopelo Nocturno"></button>
@@ -23,18 +41,31 @@
 
   <!-- ================= SOBRE DE APERTURA CON SELLO DE LACRE ================= -->
   <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Sorpresa de San Valentín">
+    <div class="intro-vignette" aria-hidden="true"></div>
     <div class="intro-content">
       <div class="intro-eyebrow">Una carta especial te espera</div>
       <div class="intro-to" id="intro-to">Para ti</div>
 
       <button type="button" class="envelope-stage" id="envelope-btn" aria-label="Abrir sobre">
         <div class="envelope-glow"></div>
+        <div class="envelope-sparkles" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>♥</span><span>✦</span>
+        </div>
         <div class="envelope-box">
           <div class="envelope-letter">
+            <div class="letter-mini-rule"></div>
             <span id="intro-letter-names">Tú & Yo</span>
             <small>14 de Febrero</small>
+            <div class="letter-mini-heart">♥</div>
           </div>
-          <div class="envelope-pocket"></div>
+          <div class="envelope-pocket">
+            <div class="envelope-postmark" aria-hidden="true">
+              <span>14 FEB</span>
+              <small>AMOR</small>
+            </div>
+            <div class="envelope-stamp" aria-hidden="true">♥</div>
+            <div class="envelope-corner-tr" aria-hidden="true"></div>
+          </div>
           <div class="envelope-flap"></div>
           <div class="wax-seal" id="intro-seal-text">♥</div>
         </div>
@@ -47,28 +78,42 @@
   <!-- ================= CONTENIDO PRINCIPAL ================= -->
   <main>
     <!-- Hero Cinematográfico -->
-    <header class="hero">
-      <div class="hero-badge" id="hero-edition">EDICIÓN ESPECIAL • 14 DE FEBRERO</div>
-      <h1 class="hero-title">
+    <header class="hero" id="sec-inicio">
+      <div class="hero-badge hero-anim" style="--d:0" id="hero-edition">EDICIÓN ESPECIAL • 14 DE FEBRERO</div>
+      <h1 class="hero-title hero-anim" style="--d:1">
         <span id="hero-de">Mateo</span><span class="amp">&amp;</span><span id="hero-para">Sofía</span>
       </h1>
-      <div class="ornament" aria-hidden="true">♥</div>
-      <p class="hero-sub" id="hero-sub">Cada instante a tu lado se volvió mi lugar favorito del mundo.</p>
+      <div class="ornament hero-anim" style="--d:2" aria-hidden="true">
+        <span class="ornament-heart">♥</span>
+      </div>
+      <p class="hero-sub hero-anim" style="--d:3" id="hero-sub">Cada instante a tu lado se volvió mi lugar favorito del mundo.</p>
 
-      <div class="hero-arch-wrap">
+      <div class="hero-arch-wrap hero-anim" style="--d:4" id="hero-arch-wrap">
         <div class="hero-arch-halo"></div>
-        <div class="hero-arch">
+        <div class="hero-arch-ring" aria-hidden="true"></div>
+        <div class="hero-orbit-icons" aria-hidden="true">
+          <span class="orb-1">✦</span>
+          <span class="orb-2">♥</span>
+          <span class="orb-3">✧</span>
+        </div>
+        <div class="hero-arch" id="hero-arch">
           <img id="hero-photo" alt="Retrato de pareja" />
+          <div class="hero-arch-sheen" aria-hidden="true"></div>
         </div>
       </div>
 
-      <a href="#sec-contador" class="scroll-cue">
+      <a href="#sec-contador" class="scroll-cue hero-anim" style="--d:5">
         <span>Descubre nuestra historia</span>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path d="M6 9l6 6 6-6" />
         </svg>
       </a>
     </header>
+
+    <!-- Cinta Poética en Movimiento -->
+    <div class="love-marquee" id="love-marquee" aria-hidden="true">
+      <div class="love-marquee-track" id="love-marquee-track"></div>
+    </div>
 
     <!-- Contador en Tiempo Real -->
     <section class="section" id="sec-contador">
@@ -88,11 +133,22 @@
             <div class="counter-num" id="cnt-hours">00:00</div>
             <div class="counter-label">Horas : Min</div>
           </div>
-          <div class="counter-box">
+          <div class="counter-box counter-box-secs">
             <div class="counter-num" id="cnt-secs">00</div>
             <div class="counter-label">Segundos</div>
           </div>
         </div>
+
+        <div class="anniv-progress-wrap">
+          <div class="anniv-progress-meta">
+            <span>Camino al próximo aniversario</span>
+            <strong id="anniv-progress-pct">0%</strong>
+          </div>
+          <div class="anniv-progress-track">
+            <div class="anniv-progress-fill" id="anniv-progress-fill"></div>
+          </div>
+        </div>
+
         <div class="counter-stats">
           <span><strong id="stat-total-days">0</strong> amaneceres eligiéndonos</span>
           <span>≈ <strong id="stat-beats">0</strong> latidos compartidos</span>
@@ -108,7 +164,8 @@
         <h2 class="section-title">Una carta <em>solo para ti</em></h2>
       </div>
 
-      <article class="letter-sheet reveal">
+      <article class="letter-sheet reveal" id="letter-sheet">
+        <div class="letter-paper-texture" aria-hidden="true"></div>
         <div class="letter-top">
           <h3 class="letter-greeting" id="letter-greeting">Mi amor</h3>
           <span class="letter-date" id="letter-date">14 de Febrero</span>
@@ -124,6 +181,7 @@
             <button type="button" class="btn-outline" id="letter-replay-btn">Releer</button>
           </div>
         </div>
+        <div class="letter-mini-seal" aria-hidden="true" id="letter-mini-seal">♥</div>
       </article>
     </section>
 
@@ -135,7 +193,9 @@
         <p class="section-sub">Toca cualquier fotografía para verla en pantalla completa.</p>
       </div>
 
-      <div class="timeline" id="timeline-list"></div>
+      <div class="timeline" id="timeline-list">
+        <div class="timeline-spine-fill" id="timeline-spine-fill" aria-hidden="true"></div>
+      </div>
 
       <h3 class="gallery-subhead reveal">Más instantes favoritos</h3>
       <div class="gallery-grid" id="gallery-grid"></div>
@@ -146,23 +206,32 @@
       <div class="section-head reveal">
         <div class="eyebrow">Pequeñas Grandes Verdades</div>
         <h2 class="section-title">Razones por las que <em>te amo</em></h2>
-        <p class="section-sub">Toca la tarjeta o usa las flechas para ir descubriéndolas una por una.</p>
+        <p class="section-sub">Desliza, toca la tarjeta o guarda tus favoritas con el corazón.</p>
       </div>
 
       <div class="deck-wrapper reveal">
-        <div class="deck-stage">
+        <div class="deck-stage" id="deck-stage">
           <div class="deck-back-1"></div>
           <div class="deck-back-2"></div>
+          <button type="button" class="reason-fav-btn" id="reason-fav-btn" aria-label="Guardar como favorita" title="Guardar como favorita">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-9.5-9C.9 8 2.9 4.5 6.5 4.5c2 0 3.6 1 5.5 3.1 1.9-2.1 3.5-3.1 5.5-3.1 3.6 0 5.6 3.5 4 7-2 4.4-9.5 9-9.5 9z"/></svg>
+          </button>
           <div class="reason-card" id="reason-card" role="button" tabindex="0" aria-label="Siguiente razón">
             <span class="reason-num" id="reason-num">RAZÓN 01</span>
             <h3 class="reason-title" id="reason-title"></h3>
             <p class="reason-text" id="reason-text"></p>
+            <div class="reason-tap-hint">Toca o desliza →</div>
           </div>
         </div>
+        <div class="deck-dots" id="deck-dots" aria-hidden="true"></div>
         <div class="deck-controls">
           <button type="button" class="btn-outline" id="deck-prev" aria-label="Anterior">← Anterior</button>
           <span class="deck-count" id="deck-count">1 / 8</span>
           <button type="button" class="btn-outline" id="deck-next" aria-label="Siguiente">Siguiente →</button>
+        </div>
+        <div class="deck-extra-actions">
+          <button type="button" class="btn-ghost" id="deck-shuffle">✦ Sorpréndeme con una al azar</button>
+          <span class="deck-fav-summary" id="deck-fav-summary"></span>
         </div>
       </div>
     </section>
@@ -195,9 +264,10 @@
         <div class="game-panel active" id="tab-catch">
           <div class="catch-hud">
             <span>Puntos: <strong id="catch-score">0 / 10</strong></span>
+            <span class="catch-combo" id="catch-combo"></span>
             <span>Tiempo: <strong id="catch-time">30s</strong></span>
           </div>
-          <div class="catch-wrap">
+          <div class="catch-wrap" id="catch-wrap">
             <canvas id="hearts-canvas" width="480" height="320"></canvas>
             <div class="catch-overlay" id="catch-overlay">
               <h4 id="catch-overlay-title">¡Atrapa los corazones!</h4>
@@ -215,6 +285,10 @@
         <!-- Tab 3: Raspadita -->
         <div class="game-panel" id="tab-scratch">
           <div class="scratch-wrap">
+            <div class="scratch-hud">
+              <span>Lámina descubierta</span>
+              <strong id="scratch-pct">0%</strong>
+            </div>
             <div class="scratch-card-box">
               <div class="scratch-prize">
                 <h4 id="scratch-title">Sorpresa Especial</h4>
@@ -222,6 +296,7 @@
                 <span class="scratch-code" id="scratch-code"></span>
               </div>
               <canvas id="scratch-canvas"></canvas>
+              <div class="scratch-shimmer" id="scratch-shimmer" aria-hidden="true"></div>
             </div>
             <button type="button" class="btn-outline" id="scratch-reset-btn">Volver a cubrir la raspadita</button>
           </div>
@@ -235,6 +310,12 @@
         <div class="eyebrow">Canjeables Sin Fecha</div>
         <h2 class="section-title">Tu cuponera <em>de amor</em></h2>
         <p class="section-sub">Se guardan como canjeados en tu celular y puedes reclamarlos directo por WhatsApp.</p>
+        <div class="coupons-summary reveal" id="coupons-summary">
+          <span id="coupons-count-text">0 / 4 canjeados</span>
+          <div class="coupons-mini-track">
+            <div class="coupons-mini-fill" id="coupons-mini-fill"></div>
+          </div>
+        </div>
       </div>
       <div class="coupons-grid" id="coupons-grid"></div>
     </section>
@@ -242,6 +323,7 @@
     <!-- Pregunta Final -->
     <section class="section" id="sec-pregunta">
       <div class="finale-card reveal" id="finale-card">
+        <div class="finale-aura" aria-hidden="true"></div>
         <div class="finale-ask">
           <div class="eyebrow" id="finale-eyebrow">UNA ÚLTIMA PREGUNTA</div>
           <h2 class="finale-question" id="finale-question">¿Quieres ser mi San Valentín?</h2>
@@ -253,10 +335,19 @@
         </div>
 
         <div class="finale-success">
-          <div class="success-heart">💖</div>
+          <div class="success-heart-wrap">
+            <div class="success-ring ring-1" aria-hidden="true"></div>
+            <div class="success-ring ring-2" aria-hidden="true"></div>
+            <div class="success-heart">💖</div>
+          </div>
           <h2 class="finale-question" id="success-title">¡Sabía que dirías que sí!</h2>
           <p class="finale-sub" id="success-msg"></p>
           <div class="reply-box" id="reply-box">
+            <div class="reply-chips" id="reply-chips" aria-label="Frases rápidas">
+              <button type="button" class="reply-chip" data-msg="¡Te amo muchísimo! Me hiciste muy feliz 💖">¡Te amo muchísimo! 💖</button>
+              <button type="button" class="reply-chip" data-msg="¡Cuenta conmigo para esa cena! 🍷✨">¡Sí a la cena! 🍷</button>
+              <button type="button" class="reply-chip" data-msg="Qué detalle tan hermoso, casi lloro 🥺💌">Me hiciste llorar 🥺</button>
+            </div>
             <textarea id="reply-textarea" placeholder="Escribe tu mensajito secreto aquí..."></textarea>
             <button type="button" class="btn-primary" id="send-reply-btn">Enviar respuesta por WhatsApp 💌</button>
             <div id="reply-status" style="font-size:0.84rem;color:var(--gold);min-height:20px;"></div>
@@ -267,6 +358,7 @@
   </main>
 
   <footer class="site-footer">
+    <div class="ornament" aria-hidden="true"><span class="ornament-heart">♥</span></div>
     <div class="footer-phrase" id="footer-phrase">Hecho con todo mi corazón para ti.</div>
     <div id="footer-names"></div>
     <div class="footer-links">
@@ -276,11 +368,18 @@
 
   <!-- Reproductor Vinilo Flotante -->
   <div class="music-widget" id="music-widget">
-    <div class="music-disc">
-      <div class="music-disc-art" id="music-disc-art"></div>
+    <div class="music-disc-wrap">
+      <div class="music-disc">
+        <div class="music-disc-art" id="music-disc-art"></div>
+      </div>
+      <span class="music-tonearm" aria-hidden="true"></span>
+      <span class="music-notes" aria-hidden="true"><i>♪</i><i>♫</i></span>
     </div>
     <div class="music-meta">
-      <div class="music-title" id="music-title">Nuestra canción</div>
+      <div class="music-title-row">
+        <div class="music-title" id="music-title">Nuestra canción</div>
+        <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
       <div class="music-artist" id="music-artist">Cargando...</div>
     </div>
     <div class="music-controls">
@@ -296,6 +395,12 @@
     </div>
   </div>
   <div class="yt-hidden-holder"><div id="yt-hidden-player"></div></div>
+
+  <!-- Botón flotante para enviar lluvia de corazones -->
+  <button type="button" class="love-fab" id="love-fab" aria-label="Enviar lluvia de amor" title="Toca para enviar amor">
+    <span class="love-fab-heart">♥</span>
+    <span class="love-fab-count" id="love-fab-count">0</span>
+  </button>
 
   <!-- Modal Sobre de Emergencia -->
   <div class="modal-backdrop" id="env-modal" aria-hidden="true">
@@ -313,6 +418,7 @@
   <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
     <div class="lightbox-inner">
       <button type="button" class="modal-close" id="lb-close" aria-label="Cerrar">&times;</button>
+      <div class="lb-counter" id="lb-counter">1 / 1</div>
       <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">‹</button>
       <img id="lightbox-img" alt="Foto ampliada" />
       <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Siguiente">›</button>
@@ -331,6 +437,12 @@
         <div class="qr-input-row">
           <input type="url" id="qr-url-input" placeholder="https://tu-usuario.github.io/cliente/" />
           <button type="button" class="btn-outline" id="qr-gen-btn">Actualizar QR</button>
+        </div>
+        <div class="qr-theme-picker" id="qr-theme-picker" role="group" aria-label="Estilo de la tarjeta">
+          <span>Estilo:</span>
+          <button type="button" class="qr-theme-pill active" data-qr-theme="midnight-rose">Terciopelo</button>
+          <button type="button" class="qr-theme-pill" data-qr-theme="ivory-blush">Marfil</button>
+          <button type="button" class="qr-theme-pill" data-qr-theme="starlight-indigo">Estrellada</button>
         </div>
         <div id="qr-status-msg" style="font-size:0.8rem;min-height:18px;"></div>
       </div>

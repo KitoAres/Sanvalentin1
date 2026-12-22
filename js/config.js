@@ -47,6 +47,17 @@ window.VALENTINE_CONFIG = {
     fotoFondoSobre: "https://images.pexels.com/photos/30895097/pexels-photo-30895097.jpeg?auto=compress&cs=tinysrgb&w=1400"
   },
 
+  // ---- CINTA POÉTICA EN MOVIMIENTO (Opcional) ----
+  frasesMarquesina: [
+    "Tu risa favorita",
+    "Cada amanecer contigo",
+    "Nuestros cafés eternos",
+    "Tu mano en la mía",
+    "Por mil capítulos más",
+    "Mi lugar seguro eres tú",
+    "Eligiéndonos cada día"
+  ],
+
   // ---- WHATSAPP PARA RESPUESTAS Y CANJES ----
   contacto: {
     whatsapp: "59170000000",      // Código país + número sin "+" ni espacios (Bolivia: 591...)

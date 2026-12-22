@@ -1,4 +1,4 @@
-/* Rincón Interactivo: Atrapa los Corazones + Trivia + Raspadita Digital */
+/* Rincón Interactivo: Atrapa los Corazones + Trivia + Raspadita Digital (Edición Mejorada) */
 (function (global) {
   function initTabs() {
     const btns = document.querySelectorAll(".game-tab-btn");
@@ -15,13 +15,15 @@
     });
   }
 
-  /* ---- 1. ATRAPA LOS CORAZONES (Canvas 60fps táctil + ratón) ---- */
+  /* ---- 1. ATRAPA LOS CORAZONES (Canvas 60fps táctil + ratón + combo + partículas) ---- */
   function initCatchGame(cfg) {
     const canvas = document.getElementById("hearts-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    const wrap = document.getElementById("catch-wrap");
     const startBtn = document.getElementById("catch-start-btn");
     const scoreEl = document.getElementById("catch-score");
+    const comboEl = document.getElementById("catch-combo");
     const timeEl = document.getElementById("catch-time");
     const overlay = document.getElementById("catch-overlay");
     const overlayTitle = document.getElementById("catch-overlay-title");
@@ -35,14 +37,24 @@
     let running = false;
     let rafId = null;
     let score = 0;
+    let combo = 0;
     let timeLeft = 30;
     let lastTs = 0;
     let spawnTimer = 0;
     let secondTimer = 0;
     let basketX = W / 2;
-    const basketW = 84;
+    let basketSquish = 0;
+    const basketW = 86;
     let items = [];
     let pops = [];
+    let miniSparks = [];
+
+    const bgStars = Array.from({ length: 18 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * (H * 0.72),
+      r: 0.9 + Math.random() * 1.5,
+      p: Math.random() * Math.PI * 2
+    }));
 
     function drawMiniHeart(x, y, s, color) {
       ctx.save();
@@ -55,6 +67,27 @@
       ctx.bezierCurveTo(x + s * 0.55, y, x, y, x, y + s * 0.35);
       ctx.fill();
       ctx.restore();
+    }
+
+    function spawnMiniBurst(x, y, color, count = 10) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.2 + Math.random() * 2.8;
+        miniSparks.push({
+          x,
+          y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 1.1,
+          r: 1.5 + Math.random() * 2.2,
+          color,
+          life: 1
+        });
+      }
+    }
+
+    function updateComboUI() {
+      if (!comboEl) return;
+      comboEl.textContent = combo >= 2 ? `🔥 Racha x${combo}` : "";
     }
 
     function setPointerX(clientX) {
@@ -79,6 +112,7 @@
         x: 28 + Math.random() * (W - 56),
         y: -24,
         vy: 1.9 + Math.random() * 1.9,
+        sway: Math.random() * Math.PI * 2,
         size: isGold ? 24 : 20,
         type: isBad ? "bad" : (isGold ? "gold" : "rose")
       });
@@ -86,70 +120,99 @@
 
     function drawFrame() {
       const grad = ctx.createLinearGradient(0, 0, 0, H);
-      grad.addColorStop(0, "rgba(25, 10, 18, 0.92)");
-      grad.addColorStop(1, "rgba(44, 15, 29, 0.96)");
+      grad.addColorStop(0, "rgba(25, 10, 18, 0.94)");
+      grad.addColorStop(1, "rgba(44, 15, 29, 0.97)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle guide dots
-      ctx.fillStyle = "rgba(243, 213, 165, 0.12)";
-      for (let i = 1; i < 6; i++) {
+      // Soft twinkling sky stars
+      const tNow = performance.now() * 0.002;
+      for (const s of bgStars) {
+        ctx.save();
+        ctx.globalAlpha = 0.12 + 0.25 * (0.5 + 0.5 * Math.sin(tNow + s.p));
+        ctx.fillStyle = "#f3d5a5";
         ctx.beginPath();
-        ctx.arc((W / 6) * i, H * 0.25, 1.5, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
       }
 
       // Items
       for (const it of items) {
+        const swayX = it.x + Math.sin(it.sway) * 8;
         if (it.type === "gold") {
           ctx.save();
-          ctx.shadowColor = "rgba(243, 213, 165, 0.7)";
-          ctx.shadowBlur = 14;
-          drawMiniHeart(it.x, it.y, it.size, "#f6d699");
+          ctx.shadowColor = "rgba(243, 213, 165, 0.85)";
+          ctx.shadowBlur = 16;
+          drawMiniHeart(swayX, it.y, it.size, "#f6d699");
           ctx.restore();
         } else if (it.type === "rose") {
           ctx.save();
-          ctx.shadowColor = "rgba(225, 60, 107, 0.65)";
-          ctx.shadowBlur = 10;
-          drawMiniHeart(it.x, it.y, it.size, "#e84877");
+          ctx.shadowColor = "rgba(225, 60, 107, 0.72)";
+          ctx.shadowBlur = 12;
+          drawMiniHeart(swayX, it.y, it.size, "#e84877");
           ctx.restore();
         } else {
           ctx.save();
           ctx.font = "22px serif";
           ctx.textAlign = "center";
-          ctx.fillText("💔", it.x, it.y + 18);
+          ctx.fillText("💔", swayX, it.y + 18);
           ctx.restore();
         }
+      }
+
+      // Mini catch sparks
+      for (let i = miniSparks.length - 1; i >= 0; i--) {
+        const sp = miniSparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.12;
+        sp.life -= 0.035;
+        if (sp.life <= 0) { miniSparks.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = sp.life;
+        ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
 
       // Floating pops
       for (let i = pops.length - 1; i >= 0; i--) {
         const p = pops[i];
-        p.y -= 1.2;
+        p.y -= 1.3;
         p.life -= 0.03;
         if (p.life <= 0) { pops.splice(i, 1); continue; }
         ctx.save();
         ctx.globalAlpha = p.life;
         ctx.fillStyle = p.color;
-        ctx.font = "600 14px 'Plus Jakarta Sans', sans-serif";
+        ctx.font = "700 14px 'Plus Jakarta Sans', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(p.text, p.x, p.y);
         ctx.restore();
       }
 
-      // Velvet basket
-      const by = H - 36;
-      const bg = ctx.createLinearGradient(basketX - basketW / 2, by, basketX + basketW / 2, by + 20);
+      // Velvet basket with elastic squish
+      basketSquish *= 0.82;
+      const bw = basketW + basketSquish * 12;
+      const bh = 18 - basketSquish * 3.5;
+      const by = H - 36 + basketSquish * 2;
+      const bg = ctx.createLinearGradient(basketX - bw / 2, by, basketX + bw / 2, by + bh);
       bg.addColorStop(0, "#f3d5a5");
       bg.addColorStop(0.5, "#e8a2b2");
       bg.addColorStop(1, "#f3d5a5");
+      ctx.save();
+      ctx.shadowColor = "rgba(243, 213, 165, 0.32)";
+      ctx.shadowBlur = 12;
       ctx.fillStyle = bg;
       ctx.beginPath();
-      ctx.roundRect(basketX - basketW / 2, by, basketW, 18, 9);
+      ctx.roundRect(basketX - bw / 2, by, bw, bh, 9);
       ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.28)";
+      ctx.restore();
+      ctx.fillStyle = "rgba(255,255,255,0.34)";
       ctx.beginPath();
-      ctx.roundRect(basketX - basketW / 2 + 6, by + 3, basketW - 12, 4, 2);
+      ctx.roundRect(basketX - bw / 2 + 6, by + 3, bw - 12, 4, 2);
       ctx.fill();
     }
 
@@ -163,7 +226,7 @@
         startBtn.textContent = "Jugar otra vez";
         if (global.RomanticFX) {
           const r = canvas.getBoundingClientRect();
-          global.RomanticFX.launchBurst(r.left + r.width / 2, r.top + r.height / 2, 55);
+          global.RomanticFX.launchBurst(r.left + r.width / 2, r.top + r.height / 2, 60);
         }
       } else {
         overlayTitle.textContent = "Casi lo logras 🥺";
@@ -179,7 +242,7 @@
       lastTs = ts;
 
       spawnTimer += dt;
-      if (spawnTimer > 580) {
+      if (spawnTimer > 560) {
         spawnTimer = 0;
         spawnItem();
       }
@@ -198,24 +261,37 @@
       for (let i = items.length - 1; i >= 0; i--) {
         const it = items[i];
         it.y += it.vy * (dt / 16.6);
+        it.sway += 0.04;
+        const swayX = it.x + Math.sin(it.sway) * 8;
         const caught =
           it.y + it.size * 0.9 >= by &&
-          it.y <= by + 22 &&
-          Math.abs(it.x - basketX) <= basketW / 2 + 12;
+          it.y <= by + 24 &&
+          Math.abs(swayX - basketX) <= basketW / 2 + 14;
         if (caught) {
           if (it.type === "bad") {
             score = Math.max(0, score - 1);
-            pops.push({ x: it.x, y: by - 8, text: "-1", color: "#ff8c9f", life: 1 });
+            combo = 0;
+            updateComboUI();
+            pops.push({ x: swayX, y: by - 8, text: "-1", color: "#ff8c9f", life: 1 });
+            spawnMiniBurst(swayX, by, "#ff6b81", 8);
+            wrap?.classList.remove("is-hit");
+            void wrap?.offsetWidth;
+            wrap?.classList.add("is-hit");
           } else {
+            combo++;
             const pts = it.type === "gold" ? 2 : 1;
             score += pts;
+            basketSquish = 1;
+            updateComboUI();
+            const color = it.type === "gold" ? "#f6d699" : "#ff9eb8";
             pops.push({
-              x: it.x,
+              x: swayX,
               y: by - 8,
               text: "+" + pts + (it.type === "gold" ? " ✨" : " ♥"),
-              color: it.type === "gold" ? "#f6d699" : "#ff9eb8",
+              color,
               life: 1
             });
+            spawnMiniBurst(swayX, by, color, it.type === "gold" ? 14 : 9);
           }
           if (scoreEl) scoreEl.textContent = `${score} / ${goal}`;
           items.splice(i, 1);
@@ -226,7 +302,13 @@
           }
           continue;
         }
-        if (it.y > H + 30) items.splice(i, 1);
+        if (it.y > H + 30) {
+          if (it.type !== "bad") {
+            combo = 0;
+            updateComboUI();
+          }
+          items.splice(i, 1);
+        }
       }
 
       drawFrame();
@@ -238,12 +320,15 @@
 
     startBtn?.addEventListener("click", () => {
       score = 0;
+      combo = 0;
       timeLeft = 30;
       items = [];
       pops = [];
+      miniSparks = [];
       lastTs = 0;
       spawnTimer = 0;
       secondTimer = 0;
+      updateComboUI();
       if (scoreEl) scoreEl.textContent = `0 / ${goal}`;
       if (timeEl) timeEl.textContent = `${timeLeft}s`;
       overlay.classList.add("hidden");
@@ -270,6 +355,7 @@
             : "Parece que necesitamos más citas urgentes para seguir sumando recuerdos. ♥";
         wrap.innerHTML = `
           <div class="trivia-result">
+            <div class="trivia-progress" style="width:100%"><div class="trivia-progress-fill" style="width:100%"></div></div>
             <div class="trivia-badge">${hits} / ${questions.length}</div>
             <h4>Compatibilidad: ${pct}%</h4>
             <p>${msg}</p>
@@ -280,12 +366,14 @@
         });
         if (pct >= 75 && global.RomanticFX) {
           const r = wrap.getBoundingClientRect();
-          global.RomanticFX.launchBurst(r.left + r.width / 2, r.top + r.height / 2, 40);
+          global.RomanticFX.launchBurst(r.left + r.width / 2, r.top + r.height / 2, 48);
         }
         return;
       }
       const q = questions[qIdx];
+      const progPct = (qIdx / questions.length) * 100;
       wrap.innerHTML = `
+        <div class="trivia-progress"><div class="trivia-progress-fill" style="width:${progPct}%"></div></div>
         <div class="trivia-step">Pregunta ${qIdx + 1} de ${questions.length}</div>
         <h4 class="trivia-question">${q.pregunta}</h4>
         <div class="trivia-options">
@@ -304,6 +392,10 @@
             hits++;
             btn.classList.add("is-correct");
             fb.textContent = "💖 " + q.nota;
+            if (global.RomanticFX) {
+              const r = btn.getBoundingClientRect();
+              global.RomanticFX.launchBurst(r.left + r.width / 2, r.top + r.height / 2, 18);
+            }
           } else {
             btn.classList.add("is-wrong");
             opts[q.correcta]?.classList.add("is-correct");
@@ -320,11 +412,13 @@
     render();
   }
 
-  /* ---- 3. RASPADITA DIGITAL METÁLICA (Canvas scratch-off) ---- */
+  /* ---- 3. RASPADITA DIGITAL METÁLICA (Canvas scratch-off + porcentaje + chispas) ---- */
   const scratchState = { needsInit: true, revealed: false };
 
   function initScratchSurface() {
     const canvas = document.getElementById("scratch-canvas");
+    const pctEl = document.getElementById("scratch-pct");
+    const shimmerEl = document.getElementById("scratch-shimmer");
     if (!canvas) return;
     const rect = canvas.parentElement.getBoundingClientRect();
     if (rect.width < 10) {
@@ -334,6 +428,8 @@
     scratchState.needsInit = false;
     scratchState.revealed = false;
     canvas.classList.remove("is-cleared");
+    shimmerEl?.classList.remove("is-hidden");
+    if (pctEl) pctEl.textContent = "0%";
 
     const w = Math.max(260, Math.round(rect.width));
     const h = Math.max(170, Math.round(rect.height));
@@ -353,7 +449,7 @@
     ctx.fillRect(0, 0, w, h);
 
     // Subtle shimmer lines
-    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.strokeStyle = "rgba(255,255,255,0.24)";
     ctx.lineWidth = 1;
     for (let i = -h; i < w + h; i += 14) {
       ctx.beginPath();
@@ -361,6 +457,11 @@
       ctx.lineTo(i - h, h);
       ctx.stroke();
     }
+
+    // Inner delicate border
+    ctx.strokeStyle = "rgba(77, 35, 24, 0.25)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(12, 12, w - 24, h - 24);
 
     // Center prompt
     ctx.fillStyle = "#4d2318";
@@ -375,15 +476,19 @@
 
     function scratchAt(clientX, clientY) {
       if (scratchState.revealed) return;
+      shimmerEl?.classList.add("is-hidden");
       const r = canvas.getBoundingClientRect();
       const x = ((clientX - r.left) / r.width) * w;
       const y = ((clientY - r.top) / r.height) * h;
       ctx.globalCompositeOperation = "destination-out";
       ctx.beginPath();
-      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.arc(x, y, 27, 0, Math.PI * 2);
       ctx.fill();
+      if (checkCounter % 4 === 0 && global.RomanticFX && global.RomanticFX.launchSparkle) {
+        global.RomanticFX.launchSparkle(clientX, clientY, 2);
+      }
       checkCounter++;
-      if (checkCounter % 10 === 0) {
+      if (checkCounter % 6 === 0) {
         const data = ctx.getImageData(0, 0, w, h).data;
         let cleared = 0;
         const step = 32;
@@ -391,11 +496,14 @@
           if (data[i] < 128) cleared++;
         }
         const totalSamples = Math.ceil(data.length / (4 * step));
-        if (cleared / totalSamples > 0.42) {
+        const ratio = cleared / totalSamples;
+        if (pctEl) pctEl.textContent = `${Math.min(100, Math.round(ratio * 100))}%`;
+        if (ratio > 0.42) {
           scratchState.revealed = true;
+          if (pctEl) pctEl.textContent = "100%";
           canvas.classList.add("is-cleared");
           if (global.RomanticFX) {
-            global.RomanticFX.launchBurst(r.left + r.width / 2, r.top + r.height / 2, 48);
+            global.RomanticFX.launchBurst(r.left + r.width / 2, r.top + r.height / 2, 56);
           }
         }
       }
